@@ -1,0 +1,21 @@
+<form onsubmit="login(event)">
+  <input type="text" id="email" class="form-control mb-3" placeholder="Email" required>
+  <input type="password" id="password" class="form-control mb-3" placeholder="Password" required>
+  <button type="submit" class="btn btn-primary w-100">Login</button>
+</form>
+
+<script>
+function login(e){
+  e.preventDefault();
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  // Simple hardcoded credentials
+  if(email === "admin@school.com" && password === "1234"){
+    localStorage.setItem("loggedIn", "true"); // mark as logged in
+    window.location.href = "dashboard.html";
+  } else {
+    alert("Wrong email or password!");
+  }
+}
+</script>
